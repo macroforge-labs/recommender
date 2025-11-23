@@ -10,7 +10,7 @@ public class AnalyticsengineClient {
 
     public String fetchAnalyticsengine(String id) {
         return client.get()
-                .uri("/analyticsengine/" + id)
+                .uri("/v2/analyticsengine/" + id)
                 .retrieve()
                 .bodyToMono(String.class)
                 .block();
