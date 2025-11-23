@@ -3,7 +3,7 @@ package com.macroforge.recommender.controller;
 import org.springframework.web.bind.annotation.*;
 import com.macroforge.recommender.client.AnalyticsengineClient;
 @RestController
-@RequestMapping("/recommender")
+@RequestMapping("/v2")
 public class RecommenderController {
     private final AnalyticsengineClient analyticsengineClient;
     public RecommenderController(AnalyticsengineClient analyticsengineClient) {
@@ -12,6 +12,6 @@ public class RecommenderController {
 
     @GetMapping("/{id}")
     public String getRecommender(@PathVariable String id) {
-        String analyticsengineData = analyticsengineClient.fetchAnalyticsengine(id);        return "recommender data for ID: " + id;
+        String analyticsengineData = analyticsengineClient.fetchAnalyticsengine(id);        return "{"broken":true,"id":"" + id + ""}";
     }
 }
